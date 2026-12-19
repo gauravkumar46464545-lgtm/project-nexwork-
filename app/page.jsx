@@ -1,0 +1,21 @@
+import Link from "next/link";import {Nav,Footer} from "../components/Chrome";import Robot from "../components/Robot";
+const stats=[["120+","Projects delivered"],["5M+","Monthly media reach"],["300+","Workflows automated"]];
+export default function Home(){return(<><Nav/><main>
+<section className="bg-ink text-white">
+<div className="mx-auto max-w-7xl px-4 py-24 md:py-32 grid md:grid-cols-5 gap-10 items-center">
+<div className="md:col-span-3"><h1 className="font-head font-black text-4xl md:text-6xl leading-[1.05]">Powering Media, Growth, and Intelligent Automation</h1>
+<p className="mt-6 text-lg text-slate-300 max-w-xl">Nexwork brings a news channel, a digital marketing practice and an AI automation studio together, so one team can tell your story, grow your audience and run your operations.</p>
+<div className="mt-8 flex flex-wrap gap-4"><a href="#verticals" className="rounded bg-sun text-char font-bold px-6 py-3 hover:bg-sky hover:text-white transition-colors">Explore Our Verticals</a><a href="#contact" className="rounded border border-white/40 px-6 py-3 font-bold hover:border-sky hover:text-sky transition-colors">Get in Touch</a></div></div>
+<div className="md:col-span-2 flex justify-center"><img src="/images/nexwork-logo.png" alt="Nexwork" className="w-56 md:w-72 rounded"/></div></div></section>
+<section id="about" className="mx-auto max-w-7xl px-4 py-20 grid md:grid-cols-2 gap-12">
+<div><h2 className="font-head font-extrabold text-3xl md:text-4xl">One company, three ways to move your business forward</h2>
+<p className="mt-5 text-slate-600">Our vision is simple: help organisations be seen, be chosen and run smoothly. Times of Today builds trusted reach. Digital Marketing turns that attention into customers. AI Automation removes the manual work behind it all.</p>
+<p className="mt-4 text-slate-600">Because the three teams share data and strategy, a story published on TOT can feed a campaign, and that campaign’s leads flow straight into automated follow-up.</p></div>
+<dl className="grid grid-cols-3 gap-4 self-center">{stats.map(([n,l])=><div key={l} className="border-l-4 border-sun pl-4"><dt className="font-head font-black text-3xl md:text-4xl text-sky-deep">{n}</dt><dd className="text-sm text-slate-600 mt-1">{l}</dd></div>)}</dl></section>
+<section id="verticals" className="bg-slate-100 py-20"><div className="mx-auto max-w-7xl px-4">
+<h2 className="font-head font-extrabold text-3xl md:text-4xl mb-10">Our three verticals</h2>
+<div className="grid gap-6 md:grid-cols-3">
+<article className="bg-white p-8 flex flex-col border-t-4 border-tot hover:-translate-y-1 transition-transform"><img src="/images/tot-logo.jpg" alt="Times of Today" className="h-28 w-28 rounded-full object-cover"/><h3 className="font-head font-bold text-xl mt-5">Times of Today</h3><p className="mt-2 text-slate-600 flex-1">Our news channel covering politics, governance and national affairs with speed and clarity.</p><Link href="/times-of-today" className="mt-6 font-bold text-tot">Explore TOT News →</Link></article>
+<article className="bg-white p-8 flex flex-col border-t-4 border-sky hover:-translate-y-1 transition-transform"><svg viewBox="0 0 120 112" className="h-28" aria-hidden="true"><path d="M10 100h100M20 100V70M45 100V50M70 100V60M95 100V20" stroke="#0284C7" strokeWidth="10" strokeLinecap="round"/><path d="M15 55l30-22 25 10 35-33" stroke="#FACC15" strokeWidth="6" fill="none" strokeLinecap="round"/></svg><h3 className="font-head font-bold text-xl mt-5">Digital Marketing</h3><p className="mt-2 text-slate-600 flex-1">SEO, performance ads, content and strategy built around measurable growth.</p><Link href="/digital-marketing" className="mt-6 font-bold text-sky-deep">Explore Digital Marketing →</Link></article>
+<article className="bg-ink text-white p-8 flex flex-col border-t-4 border-sun hover:-translate-y-1 transition-transform"><Robot className="h-28 w-auto self-start"/><h3 className="font-head font-bold text-xl mt-5">AI Automation</h3><p className="mt-2 text-slate-300 flex-1">Business automation and AI agents that handle support, sales and reporting around the clock.</p><Link href="/ai-automation" className="mt-6 font-bold text-sun">Explore AI Automation →</Link></article>
+</div></div></section></main><Footer/></>)}

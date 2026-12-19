@@ -1,0 +1,10 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{scroll-behavior:smooth}body{font-family:var(--f-body)}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 7.2s infinite}
+@keyframes blink{0%,43%,47%,88%,90%,94%,100%{transform:scaleY(1)}45%,92%{transform:scaleY(.08)}96%{transform:scaleY(.08)}98%{transform:scaleY(1)}}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.ticker{animation:tick 40s linear infinite;white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.eye,.float,.ticker{animation:none}}
+:focus-visible{outline:2px solid #FACC15;outline-offset:2px}
