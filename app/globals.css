@@ -1,10 +1,82 @@
-@tailwind base;@tailwind components;@tailwind utilities;
-html{scroll-behavior:smooth}body{font-family:var(--f-body)}
-.eye{transform-box:fill-box;transform-origin:center;animation:blink 7.2s infinite}
-@keyframes blink{0%,43%,47%,88%,90%,94%,100%{transform:scaleY(1)}45%,92%{transform:scaleY(.08)}96%{transform:scaleY(.08)}98%{transform:scaleY(1)}}
-.float{animation:float 4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-12px)}}
-.ticker{animation:tick 40s linear infinite;white-space:nowrap}
-@keyframes tick{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.eye,.float,.ticker{animation:none}}
-:focus-visible{outline:2px solid #FACC15;outline-offset:2px}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--f-body);
+}
+
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 7.2s infinite;
+}
+
+@keyframes blink {
+  0%, 43%, 47%, 88%, 90%, 94%, 100% {
+    transform: scaleY(1);
+  }
+  45%, 92%, 96% {
+    transform: scaleY(0.08);
+  }
+  98% {
+    transform: scaleY(1);
+  }
+}
+
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.float-slow {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float-delayed {
+  animation: float 5.2s ease-in-out 1.4s infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.ticker {
+  animation: tick 40s linear infinite;
+  white-space: nowrap;
+}
+
+@keyframes tick {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hero-texture {
+  background-color: #191714;
+  background-image:
+    radial-gradient(circle at 78% 42%, rgba(245, 158, 11, 0.22) 0%, rgba(245, 158, 11, 0.04) 36%, transparent 64%),
+    radial-gradient(circle at 18% 82%, rgba(14, 165, 233, 0.12) 0%, transparent 45%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eye, .float, .float-slow, .float-delayed, .ticker {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #F59E0B;
+  outline-offset: 2px;
+}
