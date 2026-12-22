@@ -1,65 +1,24 @@
 import Link from "next/link";
 import { NexworkBrand } from "../../components/Chrome";
 import Toc from "./Toc";
+import AdminLink from "../../components/AdminLink";
+import { getContent } from "@/lib/content";
 
-const nav = [
-  "SEO",
-  "Paid Ads",
-  "Social Media",
-  "Content",
-  "Analytics",
-  "Case Studies",
-  "Resources",
-];
-const top = [
-  "How to audit your site’s SEO",
-  "Paid ads budget basics",
-  "Reading your funnel",
-  "Content calendars that work",
-];
-const sections = [
-  [
-    "what",
-    "What Is Digital Marketing?",
-    "Digital marketing is the practice of promoting a business through online channels: search engines, social platforms, email, websites and paid media. Unlike traditional advertising, every click, view and sale can be measured, which lets teams improve results week by week.",
-  ],
-  [
-    "approach",
-    "How Nexwork Approaches Growth",
-    "We start from the business goal, not the channel. We map the customer journey, pick the few channels that matter, launch fast, then review the numbers every week and move budget to what works.",
-  ],
-  ["channels", "Digital Marketing Channels", "CHANNELS"],
-  ["kpis", "Key Performance Indicators (KPIs)", "KPIS"],
-  ["cases", "Case Studies", "CASES"],
-  ["start", "Get Started", "CTA"],
-];
-const channels = [
-  [
-    "Search Engine Optimization",
-    "Technical fixes, content and links that earn steady organic traffic.",
-  ],
-  [
-    "Performance Marketing",
-    "Search and social ads tied to cost per lead and return on ad spend.",
-  ],
-  [
-    "Social Media",
-    "Community and campaigns on the platforms your customers use.",
-  ],
-  [
-    "Content Marketing",
-    "Guides, videos and newsletters that build trust before the sale.",
-  ],
-];
-const kpis = [
-  ["Traffic", "Visitors by source"],
-  ["Conversion rate", "Visitors who take action"],
-  ["CAC", "Cost to win a customer"],
-  ["ROAS", "Revenue per ad rupee"],
-  ["LTV", "Lifetime customer value"],
-];
+export const dynamic = "force-dynamic";
 
-export default function DM() {
+export default async function DM() {
+  const d = (await getContent()).dm;
+  const nav = d.nav, top = d.topStories;
+  const sections = [
+    ["what", d.what.title, d.what.text],
+    ["approach", d.approach.title, d.approach.text],
+    ["channels", d.channels.title, "CHANNELS"],
+    ["kpis", d.kpis.title, "KPIS"],
+    ["cases", d.cases.title, "CASES"],
+    ["start", d.start.title, "CTA"],
+  ];
+  const channels = d.channels.items.map((x) => [x.title, x.text]);
+  const kpis = d.kpis.items.map((x) => [x.name, x.text]);
   return (
     <div className="bg-white font-body text-slate-900 min-h-screen">
       <div className="border-b border-slate-200">
@@ -69,9 +28,7 @@ export default function DM() {
               <NexworkBrand />
             </Link>
             <span className="hidden sm:inline-block h-5 w-px bg-slate-200" aria-hidden="true" />
-            <span className="hidden sm:inline-block font-head font-bold text-sm text-sky-deep">
-              Digital Marketing
-            </span>
+            <span className="hidden sm:inline-block font-head font-bold text-sm text-sky-deep">{d.brand}</span>
           </div>
 
           <div className="flex items-center gap-4 text-sm">
@@ -85,7 +42,7 @@ export default function DM() {
               href="#start"
               className="rounded-full bg-[#0B2A5B] text-white text-xs font-bold px-5 py-2.5 hover:bg-sky-deep transition-colors"
             >
-              Get Strategy
+              {d.headerButton}
             </a>
           </div>
         </div>
@@ -121,20 +78,20 @@ export default function DM() {
         <Toc items={sections.map(([id, t]) => [id, t])} />
         <main className="max-w-3xl">
           <h1 className="font-head font-black text-3xl md:text-5xl leading-tight">
-            Understanding Digital Marketing: Key Types, Channels, and Growth Strategies
+            {d.headline}
           </h1>
           <p className="mt-5 text-sm text-slate-600">
             By{" "}
             <a className="underline decoration-dotted font-semibold text-slate-900" href="#start">
-              NEXWORK DIGITAL TEAM
+              {d.author}
             </a>{" "}
-            | Updated December 2026 | Reviewed by{" "}
+            | {d.updated} | Reviewed by{" "}
             <a className="underline decoration-dotted font-semibold text-slate-900" href="#start">
-              STRATEGY LEAD
+              {d.reviewer}
             </a>{" "}
             | Verified by{" "}
             <a className="underline decoration-dotted font-semibold text-slate-900" href="#start">
-              ANALYTICS TEAM
+              {d.verifier}
             </a>
           </p>
           <div
@@ -146,16 +103,10 @@ export default function DM() {
             }}
           >
             <p className="font-head font-extrabold tracking-wide text-sm">
-              KEY PERFORMANCE INDICATORS &amp; GROWTH FUNNEL
+              {d.banner.title}
             </p>
             <div className="mt-5 grid gap-2">
-              {[
-                ["Awareness", 100],
-                ["Interest", 78],
-                ["Consideration", 56],
-                ["Conversion", 34],
-                ["Retention", 20],
-              ].map(([l, w]) => (
+              {d.banner.stages.map((x) => [x.label, x.width]).map(([l, w]) => (
                 <div
                   key={l}
                   className="bg-white/90 text-slate-900 text-sm font-bold px-3 py-2"
@@ -192,21 +143,21 @@ export default function DM() {
                 </table>
               ) : b === "CASES" ? (
                 <ul className="space-y-3 text-slate-700 list-disc pl-5">
-                  <li>Local retailer: organic leads up 2.4× in six months (sample result).</li>
-                  <li>Education brand: cost per enquiry cut by 38% (sample result).</li>
-                  <li>Service firm: weekly reporting replaced with a live dashboard (sample result).</li>
+                  {d.cases.items.map((t, i) => (
+                    <li key={i}>{t}</li>
+                  ))}
                 </ul>
               ) : b === "CTA" ? (
                 <div className="bg-slate-100 border-l-4 border-sky-deep p-6">
-                  <p className="font-bold text-lg">Want a plan for your business?</p>
+                  <p className="font-bold text-lg">{d.start.boxTitle}</p>
                   <p className="text-slate-600 mt-1">
-                    Book a free 30-minute consultation with our strategy lead.
+                    {d.start.boxText}
                   </p>
                   <a
                     href="mailto:hello@nexwork.in"
                     className="inline-block mt-4 rounded-full bg-[#0B2A5B] text-white font-bold px-6 py-3 hover:bg-sky-deep transition-colors"
                   >
-                    Book Call
+                    {d.start.button}
                   </a>
                 </div>
               ) : (
@@ -216,6 +167,10 @@ export default function DM() {
           ))}
         </main>
       </div>
+      <footer className="bg-[#141416] text-stone-400 text-xs py-6 text-center grid gap-3 justify-items-center">
+        <p>© 2026 Nexwork Digital Marketing</p>
+        <AdminLink />
+      </footer>
     </div>
   );
 }

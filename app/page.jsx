@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { Nav, Footer } from "../components/Chrome";
+import { Nav } from "../components/Chrome";
+import Footer from "../components/Footer";
+import { getContent } from "@/lib/content";
+
+export const dynamic = "force-dynamic";
 import HeroVisual from "../components/HeroVisual";
 import Robot from "../components/Robot";
 
-const stats = [
-  ["120+", "Projects delivered"],
-  ["5M+", "Monthly media reach"],
-  ["300+", "Workflows automated"],
-];
 
 const techNodes = [
   { label: "TOT", sub: "Live News", color: "border-tot/70 text-white" },
@@ -18,7 +17,10 @@ const techNodes = [
   { label: "AUTO", sub: "24/7 Pipelines", color: "border-sky/60 text-sky" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const c = await getContent();
+  const h = c.home.hero, a = c.home.about, v = c.home.verticals;
+  const stats = a.stats.map((x) => [x.value, x.label]);
   return (
     <div className="bg-[#141416] text-white min-h-screen">
       {/* Adobe-inspired crisp white top bar with small Nexwork icon + Nexwork wordmark */}
@@ -36,21 +38,18 @@ export default function Home() {
               </div>
 
               <h1 className="font-head font-black text-4xl sm:text-5xl lg:text-[54px] leading-[1.06] tracking-tight text-white">
-                Powering Media, Growth &amp;{" "}
-                <span className="text-amberbrand">Intelligent Automation</span>
+                {h.titleLine}{" "}
+                <span className="text-amberbrand">{h.highlight}</span>
               </h1>
 
               <p className="mt-5 text-base sm:text-lg text-stone-300 leading-relaxed max-w-xl">
-                Nexwork combines a fast-moving news channel, a performance-driven
-                digital marketing practice, and a custom AI automation studio — so one
-                unified team builds your reach, converts demand, and automates your
-                operations.
+                {h.text}
               </p>
 
               {/* Adobe-style clean offering highlight strip */}
               <p className="mt-5 text-xs sm:text-sm text-stone-400">
                 <span className="text-white font-semibold">3 Core Verticals:</span>{" "}
-                Times of Today · Digital Marketing · AI Automation
+                {h.tagline}
               </p>
 
               {/* Dual CTA mix: Beesmart amber-bordered button + Adobe crisp pill CTA */}
@@ -59,13 +58,12 @@ export default function Home() {
                   href="#verticals"
                   className="border border-amberbrand text-amberbrand hover:bg-amberbrand hover:text-[#141414] text-xs font-extrabold uppercase tracking-[0.18em] px-6 py-3.5 transition-colors"
                 >
-                  Our Capabilities
-                </a>
+                  {h.primaryButton}</a>
                 <Link
                   href="/ai-automation"
                   className="rounded-full bg-white text-[#141414] hover:bg-sun text-sm font-bold px-6 py-3 transition-colors"
                 >
-                  Explore AI Studio →
+                  {h.secondaryButton}
                 </Link>
               </div>
             </div>
@@ -121,22 +119,12 @@ export default function Home() {
               {/* Right "Who we are!" narrative + stats */}
               <div className="lg:col-span-7">
                 <h2 className="font-head font-extrabold text-3xl md:text-4xl text-amberbrand">
-                  Who we are!
-                </h2>
+                  {a.title}</h2>
                 <p className="mt-5 text-stone-300 leading-relaxed text-base md:text-lg">
-                  Nexwork brings seasoned journalists, performance marketers, and AI
-                  engineers under one roof. Our vision is simple: help modern
-                  organizations be seen with authority, win customers predictably, and
-                  eliminate manual operational friction.
+                  {a.paragraph1}
                 </p>
                 <p className="mt-4 text-stone-400 leading-relaxed">
-                  Because all three verticals share insights and strategy, a breaking
-                  story on <strong className="text-white">Times of Today</strong>{" "}
-                  strengthens brand visibility,{" "}
-                  <strong className="text-white">Digital Marketing</strong> turns that
-                  attention into measurable leads, and{" "}
-                  <strong className="text-white">AI Automation</strong> routes and
-                  follows up with every enquiry around the clock.
+                  {a.paragraph2}
                 </p>
 
                 <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-white/10 pt-8">
@@ -160,15 +148,13 @@ export default function Home() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-amberbrand">
-                  Our Capabilities
-                </p>
+                  {v.eyebrow}</p>
                 <h2 className="font-head font-extrabold text-3xl md:text-4xl text-white mt-2">
-                  Explore our three dedicated verticals
+                  {v.title}
                 </h2>
               </div>
               <p className="text-sm text-stone-400 max-w-md">
-                Click into any vertical below to view its dedicated portal, editorial
-                playbook, or live AI automation studio.
+                {v.text}
               </p>
             </div>
 
@@ -182,21 +168,18 @@ export default function Home() {
                     className="h-24 w-24 rounded-full object-cover ring-2 ring-tot/40"
                   />
                   <span className="rounded-full bg-tot/15 text-red-400 border border-tot/30 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-                    News Portal
-                  </span>
+                    {v.tot.badge}</span>
                 </div>
                 <h3 className="font-head font-bold text-2xl text-white mt-6">
-                  Times of Today
-                </h3>
+                  {v.tot.title}</h3>
                 <p className="mt-2.5 text-sm text-stone-300 leading-relaxed flex-1">
-                  Our digital news channel covering Indian politics, governance,
-                  national affairs, and daily video bulletins with speed and clarity.
+                  {v.tot.text}
                 </p>
                 <Link
                   href="/times-of-today"
                   className="mt-7 inline-flex items-center gap-2 font-bold text-sm text-red-400 hover:text-white transition-colors"
                 >
-                  Explore TOT News <span aria-hidden="true">→</span>
+                  {v.tot.button} <span aria-hidden="true">→</span>
                 </Link>
               </article>
 
@@ -209,21 +192,18 @@ export default function Home() {
                     <path d="M20 48l24-16 22 8 26-22" stroke="#0EA5E9" strokeWidth="4.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                   <span className="rounded-full bg-amberbrand/15 text-amberbrand border border-amberbrand/30 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-                    Growth Playbook
-                  </span>
+                    {v.dm.badge}</span>
                 </div>
                 <h3 className="font-head font-bold text-2xl text-white mt-6">
-                  Digital Marketing
-                </h3>
+                  {v.dm.title}</h3>
                 <p className="mt-2.5 text-sm text-stone-300 leading-relaxed flex-1">
-                  SEO, performance ads, content ecosystems, and KPI-led strategy
-                  presented in a crisp editorial guide built for measurable growth.
+                  {v.dm.text}
                 </p>
                 <Link
                   href="/digital-marketing"
                   className="mt-7 inline-flex items-center gap-2 font-bold text-sm text-amberbrand hover:text-white transition-colors"
                 >
-                  Explore Digital Marketing <span aria-hidden="true">→</span>
+                  {v.dm.button} <span aria-hidden="true">→</span>
                 </Link>
               </article>
 
@@ -232,21 +212,18 @@ export default function Home() {
                 <div className="flex items-center justify-between">
                   <Robot className="h-24 w-auto" />
                   <span className="rounded-full bg-sky/15 text-sky border border-sky/30 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-                    AI Studio
-                  </span>
+                    {v.ai.badge}</span>
                 </div>
                 <h3 className="font-head font-bold text-2xl text-white mt-6">
-                  AI Automation
-                </h3>
+                  {v.ai.title}</h3>
                 <p className="mt-2.5 text-sm text-slate-300 leading-relaxed flex-1">
-                  Autonomous AI agents, CRM pipelines, and smart reporting workflows
-                  that keep sales and customer operations running 24/7.
+                  {v.ai.text}
                 </p>
                 <Link
                   href="/ai-automation"
                   className="mt-7 inline-flex items-center gap-2 font-bold text-sm text-sky hover:text-sun transition-colors"
                 >
-                  Explore AI Automation <span aria-hidden="true">→</span>
+                  {v.ai.button} <span aria-hidden="true">→</span>
                 </Link>
               </article>
             </div>
